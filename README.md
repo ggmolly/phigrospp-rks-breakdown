@@ -1,5 +1,7 @@
 # RKS breakdown
 
+[![License](https://img.shields.io/github/license/ggmolly/phigrospp-rks-breakdown)](LICENSE)
+
 A mod for [Phigros++](https://github.com/ggmolly/PhigrosPlusPlus) that shows what your RKS is made of when you tap it on the song list: your 3 best all perfect charts and your 27 best charts, with what each one counts for.
 
 ![The breakdown, then the 30 charts at once](preview.gif)
