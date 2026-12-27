@@ -8,7 +8,7 @@ local V = ui.view(NAME)
 local C = ui.colours
 local SLOPE = CS.SettingItemsManager.InverseSlope -- the game's slant: sideways per unit of height
 local BEST, PHI, NEXT = 27, 3, 10 -- the charts counted, and how many of the ones after them show
-local ROW, STEP, HEADER = 96, 108, 76 -- a chart's row, from a row to the next, and a section's title
+local ROW, STEP = 96, 108 -- a chart's row, and from a row to the next
 local ART = 170 -- a row's cover, wide
 local WIDE, SUMS = 1300, 520 -- a row at most, and the sums left of the first one
 local CARD, BAND, GAP = { 260, 172 }, 100, 12 -- a card of the grid, its texts' band, and between two cards
@@ -59,12 +59,12 @@ local function graded(parent, pos, size, chart)
     or C.white, 4, { 0.5, 0.5 }) -- MiddleCenter
 end
 
--- a section of the list from y down: its title, its sum, then a row per chart. returns where the next one starts
-local function section(list, y, title, total, charts, first, faded)
+-- a section of the list from y down: its header with its sum, then a row per chart. returns where the next one starts
+local function section(list, y, font, icon, title, total, charts, first, faded)
   local w = list.width
-  V.text(list.rows, { -y * SLOPE + 12, -y - HEADER / 2 }, 36, title)
-  if total then V.text(list.rows, { -y * SLOPE + w - 44, -y - HEADER / 2 }, 36, total, C.dim, 5, { 1, 0.5 }) end
-  y = y + HEADER
+  local header = ui.rect(list.rows, NAME .. "-header", { -y * SLOPE, -y }, { w, ui.HEADER }, { 0, 0, 0, 0 }, { 0, 1 })
+  ui.header(header.transform, font, title, icon, total)
+  y = y + ui.HEADER
   for i, chart in ipairs(charts) do
     local shape = ui.bar(list.rows, NAME .. "-row", { -y * SLOPE, -y }, { w, ROW }, C.faint)
     if faded then shape.gameObject:AddComponent(UE.CanvasGroup).alpha = 0.45 end
@@ -99,7 +99,7 @@ local function listed(root, b)
     V.text(root, { ends(y), y }, 38, value, C.white, 5, { 1, 0.5 }) -- MiddleRight
   end
   local best, phi = sum(b.best), sum(b.phi)
-  V.text(root, { left, 800 }, 116, ("%.4f"):format((best + phi) / (BEST + PHI)))
+  local font = V.text(root, { left, 800 }, 116, ("%.4f"):format((best + phi) / (BEST + PHI))).font
   line(680, "Best 27", ("%.3f"):format(best))
   line(620, "Phi 3", ("%.3f"):format(phi))
   ui.rect(root, NAME .. "-rule", { left, 580 }, { ends(580) - left, 2 }, C.dim)
@@ -107,13 +107,13 @@ local function listed(root, b)
 
   -- ui.list centres its rows where it's half scrolled: it's as wide as they go from its top to its bottom
   local list = ui.list(root, NAME .. "-list", { first - drift - 16, bottom }, { wide + drift + 16, top - bottom }, wide)
-  local y = section(list, 0, "Phi 3", ("%.3f"):format(phi), b.phi, 1)
+  local y = section(list, 0, font, "crown", "Phi 3", ("%.3f"):format(phi), b.phi, 1)
   for _ = #b.phi + 1, PHI do
     V.plate(list.rows, { -y * SLOPE, -y }, { wide, ROW }, C.faint, 28, "Empty until another chart is all perfect", C.dim)
     y = y + STEP
   end
-  y = section(list, y + 16, "Best 27", ("%.3f"):format(best), b.best, 1)
-  if #b.next > 0 then y = section(list, y + 16, "Not counted", nil, b.next, BEST + 1, true) end
+  y = section(list, y, font, "trophy", "Best 27", ("%.3f"):format(best), b.best, 1)
+  if #b.next > 0 then y = section(list, y, font, "clock", "Not counted", nil, b.next, BEST + 1, true) end
   list.content.sizeDelta = { 0, y + 32 }
 end
 

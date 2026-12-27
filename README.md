@@ -10,7 +10,7 @@ A mod for [Phigros++](https://github.com/ggmolly/PhigrosPlusPlus) that shows wha
 
 Open the **Mods** tab of the game's settings and pick RKS breakdown in the catalog, or open [this link](phigrospp://install/ggmolly/phigrospp-rks-breakdown) on the device.
 
-It needs Phigros++ 0.3.0-beta.16 or newer.
+It needs Phigros++ 1.12.0 or newer.
 
 ## What it shows
 
