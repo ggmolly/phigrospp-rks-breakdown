@@ -105,7 +105,7 @@ local function listed(root, b)
   ui.rect(root, NAME .. "-rule", { left, 580 }, { ends(580) - left, 2 }, C.dim)
   line(540, "Sum of the 30", ("%.3f"):format(best + phi))
 
-  -- ui.list centres its rows where it's half scrolled: it's as wide as they go from its top to its bottom
+  -- ui.list centers its rows where it's half scrolled: it's as wide as they go from its top to its bottom
   local list = ui.list(root, NAME .. "-list", { first - drift - 16, bottom }, { wide + drift + 16, top - bottom }, wide)
   local y = section(list, 0, font, "crown", "Phi 3", ("%.3f"):format(phi), b.phi, 1)
   for _ = #b.phi + 1, PHI do
